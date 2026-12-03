@@ -19,6 +19,7 @@ classifiers = [
 ]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 include = [
     "LICENSE",
     "README.md",
@@ -27,6 +28,8 @@ include = [
 [tool.poetry.plugins."nornir.plugins.connections"]
 "pyntc" = "nornir_pyntc.connections:Pyntc"
 =======
+=======
+>>>>>>> 8645387 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 packages = [
     { include = "nornir_pyntc" },
 ]
