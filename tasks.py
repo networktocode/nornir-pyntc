@@ -179,12 +179,13 @@ def coverage(context):
 )
 def pytest(context, pattern=None, label=None):
     """Run pytest test cases."""
-    pytest_cmd = "coverage run --source=nornir_pyntc -m pytest -vv"
+    pytest_cmd = "coverage run --source=nornir_pyntc -m pytest"
     if pattern:
-        pytest_cmd += "".join(f" -k {_pattern}" for _pattern in pattern)
+        pytest_cmd += "".join([f" -k {_pattern}" for _pattern in pattern])
     if label:
-        pytest_cmd += "".join(f" {_label}" for _label in label)
-    exec_cmd = " && ".join([pytest_cmd, "coverage report"])
+        pytest_cmd += "".join([f" {_label}" for _label in label])
+    coverage_cmd = "coverage report"
+    exec_cmd = " && ".join([pytest_cmd, coverage_cmd])
     run_command(context, exec_cmd)
 
 
@@ -271,10 +272,12 @@ def yamllint(context):
 def cli(context):
     """Enter the image to perform troubleshooting or dev work.
 
+    The local flag is set in the container, so `invoke` commands run there directly and do not start Docker again.
+
     Args:
         context (obj): Used to run specific commands
     """
-    dev = f"docker run -it -v {context.nornir_pyntc.pwd}:/local {context.nornir_pyntc.image_name}:{context.nornir_pyntc.image_ver} /bin/bash"
+    dev = f"docker run -it -e INVOKE_NORNIR_PYNTC_LOCAL=True -v {context.nornir_pyntc.pwd}:/local {context.nornir_pyntc.image_name}:{context.nornir_pyntc.image_ver} /bin/bash"
     context.run(f"{dev}", pty=True)
 
 
